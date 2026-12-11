@@ -1,0 +1,21 @@
+Enrollment_Id,Student_Name,Student_Email,Course_Name,Fee_Paid_Amount,Status
+1001,Aarav Sharma,aarav.sharma@example.com,Generative AI,18000,Active
+1002,Ananya Iyer,ananya.iyer@example.com,Data Science,15000,Completed
+1003,Vihaan Patel,vihaan.patel@example.com,Playwright,12000,Completed
+1004,Diya Nair,diya.nair@example.com,FastAPI,9000,Cancelled
+1005,Arjun Mehta,arjun.mehta@example.com,Python,20000,Active
+1006,Meera Reddy,meera.reddy@example.com,Generative AI,18000,Completed
+1007,Kabir Rao,kabir.rao@example.com,Data Science,10000,Active
+1008,Isha Kapoor,isha.kapoor@example.com,Playwright,12000,Completed
+1009,Reyansh Gupta,reyansh.gupta@example.com,FastAPI,9000,Active
+1010,Saanvi Menon,saanvi.menon@example.com,Python,16000,Cancelled
+1011,Ayaan Singh,ayaan.singh@example.com,Generative AI,8000,Active
+1012,Myra Das,myra.das@example.com,Data Science,15000,Completed
+1013,Advik Joshi,advik.joshi@example.com,Playwright,6000,Cancelled
+1014,Anika Bose,anika.bose@example.com,FastAPI,15000,Completed
+1015,Krish Verma,krish.verma@example.com,Python,20000,Active
+1016,Tara Kulkarni,tara.kulkarni@example.com,Generative AI,12000,Active
+1017,Dev Malhotra,dev.malhotra@example.com,Data Science,7000,Cancelled
+1018,Navya Pillai,navya.pillai@example.com,Playwright,12000,Completed
+1019,Viswanath Kola,viswanath.kola@example.com,Generative AI,18000,Completed
+1020,Kiara Fernandes,kiara.fernandes@example.com,Python,11000,Cancelled

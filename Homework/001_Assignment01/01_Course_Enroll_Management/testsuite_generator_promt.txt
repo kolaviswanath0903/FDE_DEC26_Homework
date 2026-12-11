@@ -1,0 +1,363 @@
+Act as a Senior QA Automation Architect and FastAPI Test Automation Engineer.
+
+I have a FastAPI application called "Course Enrollment Management API".
+
+Generate a complete production-quality pytest automation framework using FastAPI TestClient.
+
+====================================================
+APPLICATION DETAILS
+====================================================
+
+Application Name:
+Course Enrollment Management API
+
+Framework:
+FastAPI
+
+Storage:
+CSV File (enrollments.csv)
+
+API Endpoints:
+
+GET /
+GET /enrollments
+GET /enrollments/{enrollment_id}
+POST /enrollments
+PUT /enrollments/{enrollment_id}
+PATCH /enrollments/{enrollment_id}
+DELETE /enrollments/{enrollment_id}
+
+====================================================
+BUSINESS RULES
+====================================================
+
+1. Student name cannot be empty.
+2. Email cannot be empty.
+3. Email must be unique (case-insensitive).
+4. Allowed courses:
+   - FastAPI
+   - Playwright
+   - Data Science
+   - Generative AI
+   - Python
+5. Fee cannot be negative.
+6. Fee cannot exceed the course fee.
+7. New enrollment must always be created with status = Active.
+8. Completed status is allowed only when full course fee is paid.
+9. Cancelled enrollment cannot be changed back to:
+   - Active
+   - Completed
+10. DELETE permanently removes enrollment from CSV.
+11. Search supports:
+   - course
+   - status
+   - search_Student_Name
+12. Multiple comma-separated course values are supported.
+13. Multiple comma-separated status values are supported.
+
+====================================================
+COURSE FEES
+====================================================
+
+FastAPI = 10000
+Playwright = 12000
+Data Science = 15000
+Generative AI = 18000
+Python = 20000
+
+====================================================
+AUTOMATION FRAMEWORK REQUIREMENTS
+====================================================
+
+Use:
+
+- pytest
+- FastAPI TestClient
+- pytest-html
+- fixture-based design
+- reusable utility methods
+- reusable test data
+- parameterized testing
+- clean architecture
+
+Do NOT use:
+- requests library
+- live HTTP server
+- uvicorn during test execution
+
+Tests must execute directly against FastAPI TestClient.
+
+====================================================
+PROJECT STRUCTURE
+====================================================
+
+Generate complete code for:
+
+tests/
+│
+├── conftest.py
+├── test_post_enrollment.py
+├── test_get_enrollment.py
+├── test_put_enrollment.py
+├── test_patch_enrollment.py
+├── test_delete_enrollment.py
+├── test_course_validation.py
+│
+├── testdata/
+│   ├── enrollment_payloads.py
+│
+├── utilities/
+│   ├── csv_helpers.py
+│   ├── assertions.py
+│
+└── reports/
+
+====================================================
+CSV TEST ISOLATION REQUIREMENTS
+====================================================
+
+IMPORTANT:
+
+The application uses enrollments.csv.
+
+I do NOT want automation tests to modify the real CSV file.
+
+Implement complete CSV isolation.
+
+Requirements:
+
+1. Use pytest fixtures.
+
+2. Use tmp_path fixture.
+
+3. Create a temporary CSV file before each test.
+
+4. Copy source CSV data into temporary CSV.
+
+5. Monkeypatch:
+   main.CSV_FILE
+
+6. All API operations must execute against temporary CSV.
+
+7. Original CSV must never be modified.
+
+8. Cleanup temporary files automatically.
+
+9. Tests must be independent.
+
+10. Tests must be executable in any order.
+
+11. Framework must support parallel-safe execution.
+
+Generate complete fixture implementation.
+
+====================================================
+TEST DATA MANAGEMENT
+====================================================
+
+Create centralized test data repository.
+
+Include:
+
+Valid payloads
+
+Invalid payloads
+
+Duplicate email payloads
+
+Negative fee payloads
+
+Invalid course payloads
+
+Completed status payloads
+
+Cancelled status payloads
+
+Update payloads
+
+Patch payloads
+
+====================================================
+DYNAMIC TEST DATA
+====================================================
+
+Generate unique email addresses automatically.
+
+Examples:
+
+testuser_001@gmail.com
+testuser_002@gmail.com
+
+Avoid duplicate email failures caused by repeated execution.
+
+Provide reusable helper function.
+
+====================================================
+POSITIVE TEST COVERAGE
+====================================================
+
+POST /enrollments
+
+- Create enrollment
+- Create enrollment using each valid course
+
+GET /enrollments
+
+- Get all enrollments
+- Filter by course
+- Filter by multiple courses
+- Filter by status
+- Filter by multiple statuses
+- Search by student name
+
+GET /enrollments/{id}
+
+- Get enrollment by valid ID
+
+PUT /enrollments/{id}
+
+- Full update
+- Active to Completed transition
+
+PATCH /enrollments/{id}
+
+- Update fee
+- Update course
+- Update status
+- Update email
+
+DELETE /enrollments/{id}
+
+- Delete existing record
+
+====================================================
+NEGATIVE TEST COVERAGE
+====================================================
+
+POST
+
+- Empty student name
+- Empty email
+- Duplicate email
+- Invalid course
+- Negative fee
+- Fee greater than course fee
+
+GET
+
+- Invalid ID
+- Non-existing ID
+- Search with no records
+
+PUT
+
+- Invalid ID
+- Duplicate email
+- Invalid course
+- Negative fee
+- Completed without full fee
+- Cancelled to Active
+- Cancelled to Completed
+
+PATCH
+
+- Invalid ID
+- Invalid course
+- Negative fee
+- Fee exceeds new course fee
+- Cancelled to Active
+- Cancelled to Completed
+
+DELETE
+
+- Invalid ID
+- Non-existing ID
+
+====================================================
+ASSERTIONS
+====================================================
+
+Validate:
+
+- Status codes
+- Response body
+- Response messages
+- Enrollment status
+- Business rule validations
+- CSV updates
+- Record deletion
+- Record creation
+
+Provide reusable assertion helpers.
+
+====================================================
+PYTEST PARAMETRIZATION
+====================================================
+
+Use:
+
+@pytest.mark.parametrize()
+
+for:
+
+- Course validation
+- Status validation
+- Search combinations
+- Fee validation
+
+====================================================
+REPORTING
+====================================================
+
+Configure:
+
+pytest-html
+
+Generate:
+
+report.html
+
+Include execution commands.
+
+====================================================
+EXECUTION COMMANDS
+====================================================
+
+Provide:
+
+Run all tests
+
+pytest -v
+
+Run single test file
+
+pytest tests/test_post_enrollment.py -v
+
+Run single test
+
+pytest tests/test_post_enrollment.py::test_create_enrollment_success -v
+
+Generate report
+
+pytest -v --html=reports/report.html
+
+====================================================
+OUTPUT EXPECTATION
+====================================================
+
+Generate complete production-quality code for all files.
+
+Include:
+
+- Full folder structure
+- Complete file contents
+- Fixtures
+- Test data
+- Helper methods
+- Positive tests
+- Negative tests
+- CSV isolation
+- HTML reporting
+- Best practices
+- Detailed comments
+- Beginner-friendly explanations
