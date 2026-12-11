@@ -1,0 +1,43 @@
+test_case_id,test_case_type,method,endpoint,request_data,expected_status,setup_request_data
+TC-GET-001,Positive,GET,/products,,200
+TC-GET-002,Positive,GET,/products?category=aCcEsSoRiEs,,200
+TC-GET-003,Positive,GET,/products?low_stock=true,,200
+TC-GET-004,Positive,GET,/products?low_stock=false,,200
+TC-GET-005,Positive,GET,/products?category=Accessories&low_stock=true,,200
+TC-GET-006,Positive,GET,/products/201,,200
+TC-GET-007,Negative,GET,/products/999,,404
+TC-POST-001,Positive,POST,/products,"{""product_name"":""Webcam"",""category"":""Accessories"",""unit_price"":2200,""quantity"":10,""reorder_level"":3}",201
+TC-POST-002,Negative,POST,/products,"{""product_name"":""keyboard"",""category"":""Accessories"",""unit_price"":2200,""quantity"":10,""reorder_level"":3}",409
+TC-POST-003-empty-product-name,Negative,POST,/products,"{""product_name"":"" "",""category"":""Accessories"",""unit_price"":2200,""quantity"":10,""reorder_level"":3}",422
+TC-POST-003-empty-category,Negative,POST,/products,"{""product_name"":""Webcam"",""category"":"""",""unit_price"":2200,""quantity"":10,""reorder_level"":3}",422
+TC-POST-003-zero-unit-price,Negative,POST,/products,"{""product_name"":""Webcam"",""category"":""Accessories"",""unit_price"":0,""quantity"":10,""reorder_level"":3}",422
+TC-POST-003-negative-unit-price,Negative,POST,/products,"{""product_name"":""Webcam"",""category"":""Accessories"",""unit_price"":-1,""quantity"":10,""reorder_level"":3}",422
+TC-POST-003-negative-quantity,Negative,POST,/products,"{""product_name"":""Webcam"",""category"":""Accessories"",""unit_price"":2200,""quantity"":-1,""reorder_level"":3}",422
+TC-POST-003-negative-reorder-level,Negative,POST,/products,"{""product_name"":""Webcam"",""category"":""Accessories"",""unit_price"":2200,""quantity"":10,""reorder_level"":-1}",422
+TC-PUT-001,Positive,PUT,/products/201,"{""product_name"":""Mechanical Keyboard"",""category"":""Accessories"",""unit_price"":1200,""quantity"":6,""reorder_level"":2}",200
+TC-PUT-002,Negative,PUT,/products/999,"{""product_name"":""Mechanical Keyboard"",""category"":""Accessories"",""unit_price"":1200,""quantity"":6,""reorder_level"":2}",404
+TC-PUT-003,Negative,PUT,/products/201,"{""product_name"":""Mouse"",""category"":""Accessories"",""unit_price"":1200,""quantity"":6,""reorder_level"":2}",409
+TC-PUT-004,Negative,PUT,/products/201,"{""product_name"":""Keyboard"",""category"":""Accessories""}",422
+TC-PATCH-001,Positive,PATCH,/products/201,"{""unit_price"":2500}",200
+TC-PATCH-002,Negative,PATCH,/products/999,"{""unit_price"":2500}",404
+TC-PATCH-003,Negative,PATCH,/products/201,"{""product_name"":""mouse""}",409
+TC-PATCH-004-empty-product-name,Negative,PATCH,/products/201,"{""product_name"":"" ""}",422
+TC-PATCH-004-empty-category,Negative,PATCH,/products/201,"{""category"":""""}",422
+TC-PATCH-004-null-category,Negative,PATCH,/products/201,"{""category"":null}",422
+TC-PATCH-004-zero-unit-price,Negative,PATCH,/products/201,"{""unit_price"":0}",422
+TC-PATCH-004-negative-quantity,Negative,PATCH,/products/201,"{""quantity"":-1}",422
+TC-PATCH-004-negative-reorder-level,Negative,PATCH,/products/201,"{""reorder_level"":-1}",422
+TC-DELETE-001,Negative,DELETE,/products/201,,409
+TC-DELETE-002,Positive,DELETE,/products/202,,204,"{""quantity"":0}"
+TC-DELETE-003,Negative,DELETE,/products/999,,404
+TC-SELL-001,Positive,POST,/products/201/sell,"{""quantity"":3}",200
+TC-SELL-002,Negative,POST,/products/201/sell,"{""quantity"":16}",409
+TC-SELL-003,Negative,POST,/products/999/sell,"{""quantity"":1}",404
+TC-SELL-004-zero,Negative,POST,/products/201/sell,"{""quantity"":0}",422
+TC-SELL-004-negative,Negative,POST,/products/201/sell,"{""quantity"":-1}",422
+TC-SELL-004-fractional,Negative,POST,/products/201/sell,"{""quantity"":1.5}",422
+TC-RESTOCK-001,Positive,POST,/products/202/restock,"{""quantity"":10}",200
+TC-RESTOCK-002,Negative,POST,/products/999/restock,"{""quantity"":1}",404
+TC-RESTOCK-003-zero,Negative,POST,/products/201/restock,"{""quantity"":0}",422
+TC-RESTOCK-003-negative,Negative,POST,/products/201/restock,"{""quantity"":-1}",422
+TC-RESTOCK-003-fractional,Negative,POST,/products/201/restock,"{""quantity"":1.5}",422

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory API Test Execution Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; color: #24292f; }
+    h1 { margin-bottom: 0.5rem; }
+    .summary { margin: 1rem 0; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #d0d7de; padding: 0.65rem; text-align: left; }
+    th { background: #f6f8fa; }
+    .pass td:last-child { color: #1a7f37; font-weight: bold; }
+    .fail td:last-child { color: #cf222e; font-weight: bold; }
+    .skip td:last-child { color: #9a6700; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Inventory API Test Execution Report</h1>
+  <p class="summary">
+    Total: 42 &nbsp;|&nbsp; Passed: 42 &nbsp;|&nbsp;
+    Failed: 0 &nbsp;|&nbsp; Skipped: 0
+  </p>
+  <table>
+    <thead>
+      <tr><th>Test Scenario</th><th>Test Case</th>
+      <th>Test Case Type</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr class="pass"><td>Product listing and filtering</td><td>TC-GET-001: list all products</td><td>Positive</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product listing and filtering</td><td>TC-GET-002: filter category without case sensitivity</td><td>Positive</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product listing and filtering</td><td>TC-GET-003: include only low-stock products</td><td>Positive</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product listing and filtering</td><td>TC-GET-004: exclude low-stock products</td><td>Positive</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product listing and filtering</td><td>TC-GET-005: combine category and low-stock filters</td><td>Positive</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product lookup</td><td>TC-GET-006: find a product by ID</td><td>Positive</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product lookup</td><td>TC-GET-007: unknown product ID returns not found</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product creation</td><td>TC-POST-001: create product and generate ID</td><td>Positive</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product creation</td><td>TC-POST-002: reject duplicate name regardless of case</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product creation validation</td><td>TC-POST-003-empty-product-name</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product creation validation</td><td>TC-POST-003-empty-category</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product creation validation</td><td>TC-POST-003-zero-unit-price</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product creation validation</td><td>TC-POST-003-negative-unit-price</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product creation validation</td><td>TC-POST-003-negative-quantity</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product creation validation</td><td>TC-POST-003-negative-reorder-level</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Full product update</td><td>TC-PUT-001: replace fields and preserve product ID</td><td>Positive</td><td>PASS</td></tr>
+      <tr class="pass"><td>Full product update</td><td>TC-PUT-002: missing product returns not found</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Full product update</td><td>TC-PUT-003: reject duplicate name</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Full product update validation</td><td>TC-PUT-004: required product fields are validated</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Partial product update</td><td>TC-PATCH-001: update only supplied fields</td><td>Positive</td><td>PASS</td></tr>
+      <tr class="pass"><td>Partial product update</td><td>TC-PATCH-002: missing product returns not found</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Partial product update</td><td>TC-PATCH-003: reject duplicate product name</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Partial product update validation</td><td>TC-PATCH-004-empty-product-name</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Partial product update validation</td><td>TC-PATCH-004-empty-category</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Partial product update validation</td><td>TC-PATCH-004-null-category</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Partial product update validation</td><td>TC-PATCH-004-zero-unit-price</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Partial product update validation</td><td>TC-PATCH-004-negative-quantity</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Partial product update validation</td><td>TC-PATCH-004-negative-reorder-level</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product deletion</td><td>TC-DELETE-001: reject deletion while stock remains</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product deletion</td><td>TC-DELETE-002: delete product with zero quantity</td><td>Positive</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product deletion</td><td>TC-DELETE-003: unknown product returns not found</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product sale</td><td>TC-SELL-001: sell stock and persist the sale</td><td>Positive</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product sale</td><td>TC-SELL-002: reject sale above available stock</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product sale</td><td>TC-SELL-003: missing product returns not found</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product sale validation</td><td>TC-SELL-004-zero</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product sale validation</td><td>TC-SELL-004-negative</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product sale validation</td><td>TC-SELL-004-fractional</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product restock</td><td>TC-RESTOCK-001: add stock to existing quantity</td><td>Positive</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product restock</td><td>TC-RESTOCK-002: missing product returns not found</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product restock validation</td><td>TC-RESTOCK-003-zero</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product restock validation</td><td>TC-RESTOCK-003-negative</td><td>Negative</td><td>PASS</td></tr>
+      <tr class="pass"><td>Product restock validation</td><td>TC-RESTOCK-003-fractional</td><td>Negative</td><td>PASS</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,458 @@
+I have already completed Activity 1 (Student Enrollment Management).
+
+Create Activity 2 as a COMPLETELY SEPARATE project.
+
+IMPORTANT:
+- Do NOT modify Activity 1 code.
+- Do NOT reuse enrollment models, endpoints, CSV files, variables, or business rules.
+- Activity 2 must be implemented in a new folder named 02_Inventory_and_Stock_Management.
+- Use beginner-friendly code with clear function names and comments.
+- Use FastAPI and CSV file storage.
+- Follow the requirements exactly.
+
+====================================================
+PROJECT STRUCTURE
+====================================================
+
+02_Inventory_and_Stock_Management/
+│
+├── main.py
+│
+├── data/
+│   └── inventory.csv
+│
+├── models/
+│   ├── product.py
+│   ├── update_product.py
+│   ├── quantity_request.py
+│
+├── utils/
+│   ├── file_handler.py
+│   └── validations.py
+│
+├── requirements.txt
+│
+└── README.md
+
+====================================================
+CSV FILE
+====================================================
+
+File name:
+
+inventory.csv
+
+Header order must be exactly:
+
+product_id,product_name,category,unit_price,quantity,reorder_level
+
+Initial sample data:
+
+201,Keyboard,Accessories,800,15,5
+202,Mouse,Accessories,450,4,5
+203,Monitor,Displays,9500,8,2
+
+====================================================
+SCENARIO
+====================================================
+
+A small electronics store maintains products and stock levels.
+
+The system must support:
+
+1. Add Product
+2. View All Products
+3. View Product By ID
+4. Update Product
+5. Partial Update Product
+6. Delete Product
+7. Sell Product
+8. Restock Product
+9. Low Stock Identification
+
+All changes must be persisted in inventory.csv.
+
+====================================================
+BUSINESS RULES
+====================================================
+
+1. product_name cannot be empty.
+
+2. category cannot be empty.
+
+3. product_name must be unique across all inventory rows.
+   Comparison must be case-insensitive.
+
+4. unit_price must be greater than 0.
+
+5. quantity must be zero or greater.
+
+6. reorder_level must be zero or greater.
+
+7. A product is LOW STOCK when:
+
+   quantity <= reorder_level
+
+8. Sell quantity must be a positive integer.
+
+9. Selling must fail when requested quantity is greater than available stock.
+
+10. Restock quantity must be a positive integer.
+
+11. Restock must ADD quantity to existing stock.
+    It must not replace the current quantity.
+
+12. DELETE is allowed only when quantity = 0.
+
+13. If quantity > 0 during DELETE,
+    return HTTP 409 Conflict.
+
+====================================================
+PYDANTIC MODELS
+====================================================
+
+Create models for:
+
+1. ProductCreate
+
+Fields:
+
+product_name
+category
+unit_price
+quantity
+reorder_level
+
+2. ProductUpdate
+
+All fields optional for PATCH.
+
+3. QuantityRequest
+
+Used for:
+
+Sell API
+Restock API
+
+Input:
+
+{
+  "quantity": 10
+}
+
+Add validations using Pydantic.
+
+====================================================
+UTILITY FUNCTIONS
+====================================================
+
+Create utility functions:
+
+read_inventory()
+
+write_inventory()
+
+generate_product_id()
+
+find_product_by_id()
+
+find_product_by_name()
+
+validate_duplicate_product_name()
+
+is_low_stock()
+
+All CSV operations should be implemented inside utility files.
+
+====================================================
+ENDPOINTS
+====================================================
+
+----------------------------------------------------
+1. GET /products
+----------------------------------------------------
+
+Return all products.
+
+Optional query parameters:
+
+category
+
+Exact category match
+Case-insensitive
+
+Example:
+
+GET /products?category=Accessories
+
+low_stock
+
+true or false
+
+Example:
+
+GET /products?low_stock=true
+
+Return only low stock products.
+
+Definition:
+
+quantity <= reorder_level
+
+If low_stock=false
+
+Return only products that are NOT low stock.
+
+----------------------------------------------------
+2. GET /products/{product_id}
+----------------------------------------------------
+
+Return product by ID.
+
+If not found:
+
+404 Not Found
+
+----------------------------------------------------
+3. POST /products
+----------------------------------------------------
+
+Create a new product.
+
+Input example:
+
+{
+  "product_name":"Webcam",
+  "category":"Accessories",
+  "unit_price":2200,
+  "quantity":10,
+  "reorder_level":3
+}
+
+Generate product_id on the server.
+
+Save product in inventory.csv.
+
+Return:
+
+201 Created
+
+Duplicate product_name:
+
+409 Conflict
+
+----------------------------------------------------
+4. PUT /products/{product_id}
+----------------------------------------------------
+
+Replace complete product.
+
+All fields required.
+
+Preserve product_id.
+
+Return 404 if not found.
+
+Return 200 if updated.
+
+----------------------------------------------------
+5. PATCH /products/{product_id}
+----------------------------------------------------
+
+Partially update only supplied fields.
+
+Example:
+
+{
+   "unit_price":2500
+}
+
+Do not overwrite fields not provided.
+
+Return 404 if product not found.
+
+Return 200 on success.
+
+----------------------------------------------------
+6. DELETE /products/{product_id}
+----------------------------------------------------
+
+Delete only when:
+
+quantity = 0
+
+Success:
+
+204 No Content
+
+If quantity > 0:
+
+409 Conflict
+
+If product not found:
+
+404 Not Found
+
+----------------------------------------------------
+7. POST /products/{product_id}/sell
+----------------------------------------------------
+
+Input:
+
+{
+   "quantity":3
+}
+
+Validation:
+
+quantity must be positive
+
+available stock must be sufficient
+
+Subtract stock from inventory.
+
+Persist changes to CSV.
+
+Response:
+
+{
+   "product_id":201,
+   "sold_quantity":3,
+   "remaining_quantity":12,
+   "total_amount":2400
+}
+
+Where:
+
+total_amount = sold_quantity * unit_price
+
+If requested quantity exceeds stock:
+
+409 Conflict
+
+----------------------------------------------------
+8. POST /products/{product_id}/restock
+----------------------------------------------------
+
+Input:
+
+{
+   "quantity":10
+}
+
+Validation:
+
+quantity must be positive
+
+Add quantity to current stock.
+
+Persist changes to CSV.
+
+Response:
+
+{
+   "product_id":201,
+   "added_quantity":10,
+   "new_quantity":25
+}
+
+====================================================
+ERROR HANDLING
+====================================================
+
+Use:
+
+404 Not Found
+
+409 Conflict
+
+422 Validation Error
+
+Provide meaningful error messages.
+
+====================================================
+FASTAPI REQUIREMENTS
+====================================================
+
+Use:
+
+FastAPI
+
+Pydantic
+
+CSV storage
+
+Uvicorn
+
+Include:
+
+title
+description
+version
+
+for Swagger documentation.
+
+====================================================
+README REQUIREMENTS
+====================================================
+
+Generate README.md including:
+
+1. Project overview
+
+2. Folder structure
+
+3. How to create virtual environment
+
+Windows command:
+
+python -m venv .venv
+
+Activate:
+
+.venv\Scripts\activate
+
+4. Install packages
+
+pip install fastapi uvicorn
+
+5. Run server
+
+uvicorn main:app --reload
+
+6. Swagger URL
+
+http://127.0.0.1:8000/docs
+
+7. Endpoint summary
+
+8. Business rules
+
+9. CSV design explanation
+
+====================================================
+REQUIREMENTS.TXT
+====================================================
+
+Include:
+
+fastapi
+uvicorn
+
+====================================================
+CODE STYLE
+====================================================
+
+- Beginner friendly
+- Separate functions
+- Simple CSV handling
+- Comments for every major function
+- No advanced architecture
+- Easy to understand
+- Production of complete working code
+- Return full source code for every file
+- Ensure all endpoints are testable from Swagger UI
+- Ensure inventory.csv is created automatically if missing
+- Ensure data persists after server restart
+
+Generate all files with complete code.

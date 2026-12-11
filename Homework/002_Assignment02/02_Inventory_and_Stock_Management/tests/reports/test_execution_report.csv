@@ -1,0 +1,43 @@
+Test Scenario,Test Case,Status
+Product listing and filtering,TC-GET-001: list all products,PASS
+Product listing and filtering,TC-GET-002: filter category without case sensitivity,PASS
+Product listing and filtering,TC-GET-003: include only low-stock products,PASS
+Product listing and filtering,TC-GET-004: exclude low-stock products,PASS
+Product listing and filtering,TC-GET-005: combine category and low-stock filters,PASS
+Product lookup,TC-GET-006: find a product by ID,PASS
+Product lookup,TC-GET-007: unknown product ID returns not found,PASS
+Product creation,TC-POST-001: create product and generate ID,PASS
+Product creation,TC-POST-002: reject duplicate name regardless of case,PASS
+Product creation validation,TC-POST-003: reject invalid product fields [empty-product-name],PASS
+Product creation validation,TC-POST-003: reject invalid product fields [empty-category],PASS
+Product creation validation,TC-POST-003: reject invalid product fields [zero-unit-price],PASS
+Product creation validation,TC-POST-003: reject invalid product fields [negative-unit-price],PASS
+Product creation validation,TC-POST-003: reject invalid product fields [negative-quantity],PASS
+Product creation validation,TC-POST-003: reject invalid product fields [negative-reorder-level],PASS
+Full product update,TC-PUT-001: replace fields and preserve product ID,PASS
+Full product update,TC-PUT-002: missing product returns not found,PASS
+Full product update,TC-PUT-003: reject duplicate name,PASS
+Full product update validation,TC-PUT-004: required product fields are validated,PASS
+Partial product update,TC-PATCH-001: update only supplied fields,PASS
+Partial product update,TC-PATCH-002: missing product returns not found,PASS
+Partial product update,TC-PATCH-003: reject duplicate product name,PASS
+Partial product update validation,TC-PATCH-004: reject invalid supplied fields [empty-product-name],PASS
+Partial product update validation,TC-PATCH-004: reject invalid supplied fields [empty-category],PASS
+Partial product update validation,TC-PATCH-004: reject invalid supplied fields [null-category],PASS
+Partial product update validation,TC-PATCH-004: reject invalid supplied fields [zero-unit-price],PASS
+Partial product update validation,TC-PATCH-004: reject invalid supplied fields [negative-quantity],PASS
+Partial product update validation,TC-PATCH-004: reject invalid supplied fields [negative-reorder-level],PASS
+Product deletion,TC-DELETE-001: reject deletion while stock remains,PASS
+Product deletion,TC-DELETE-002: delete product with zero quantity,PASS
+Product deletion,TC-DELETE-003: unknown product returns not found,PASS
+Product sale,TC-SELL-001: sell stock and persist the sale,PASS
+Product sale,TC-SELL-002: reject sale above available stock,PASS
+Product sale,TC-SELL-003: missing product returns not found,PASS
+Product sale validation,TC-SELL-004: sell quantity must be positive integer [zero],PASS
+Product sale validation,TC-SELL-004: sell quantity must be positive integer [negative],PASS
+Product sale validation,TC-SELL-004: sell quantity must be positive integer [fractional],PASS
+Product restock,TC-RESTOCK-001: add stock to existing quantity,PASS
+Product restock,TC-RESTOCK-002: missing product returns not found,PASS
+Product restock validation,TC-RESTOCK-003: restock quantity must be positive integer [zero],PASS
+Product restock validation,TC-RESTOCK-003: restock quantity must be positive integer [negative],PASS
+Product restock validation,TC-RESTOCK-003: restock quantity must be positive integer [fractional],PASS
