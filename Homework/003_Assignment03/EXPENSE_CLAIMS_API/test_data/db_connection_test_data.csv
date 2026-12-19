@@ -1,0 +1,7 @@
+test_case_id,scenario,override_field,test_data_key,expected_result
+TC_DBC_001,Valid connection,NONE,NONE,SUCCESS
+TC_DBC_002,Wrong username,user,WRONG_DB_USER,CONNECTION_ERROR
+TC_DBC_003,Wrong password,password,WRONG_DB_PASSWORD,CONNECTION_ERROR
+TC_DBC_004,Wrong host,host,WRONG_DB_HOST,CONNECTION_ERROR
+TC_DBC_005,Wrong database,dbname,WRONG_DB_NAME,CONNECTION_ERROR
+TC_DBC_006,Missing database URL,URL,NONE,VALUE_ERROR
